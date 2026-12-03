@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100914">
+<title>SEINT DEP BOT</title>
+<style>
+:root{--bg:#100914;--panel:#211329;--panel2:#30142b;--red:#ff315f;--purple:#9d55d8;--gold:#ffd16b;--muted:#bda9c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#3a1235 0,#100914 48%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:27px 16px 18px;border-bottom:1px solid #552344}
+header h1{margin:0;color:var(--red);font-size:27px;letter-spacing:2px;text-shadow:0 0 18px #ff315f77}
+header p{margin:8px 0 0;color:#c9a8d8;font-size:11px;letter-spacing:2px}
+.wrap{max-width:520px;margin:auto;padding:16px 14px 90px}
+.balance{background:linear-gradient(125deg,#45112e,#29133e);border:1px solid #783052;border-radius:18px;padding:19px;text-align:center;box-shadow:0 8px 28px #0005}
+.balance small{color:#d8b9df;letter-spacing:1px}
+.balance strong{display:block;color:var(--gold);font-size:32px;margin:8px 0}
+.balance button,.action{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(100deg,#e72d60,#8539b8);color:white;font-weight:bold}
+.section-title{font-size:17px;margin:23px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{min-height:105px;text-align:left;padding:15px;border:1px solid #652b50;border-radius:15px;background:linear-gradient(140deg,#321027,#24133b);color:white;font-size:16px;font-weight:bold}
+.tile span{display:block;font-size:27px;margin-bottom:10px}
+.tile small{display:block;color:#c4a9cd;font-size:11px;font-weight:normal;margin-top:5px}
+.panel{background:#211329;border:1px solid #512647;border-radius:15px;padding:16px;margin-top:13px}
+.panel h3{margin:0 0 9px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.page{display:none}.page.active{display:block}
+.back{background:transparent;border:1px solid #75405f;color:#f3d9ed;border-radius:9px;padding:9px 13px;margin-bottom:14px}
+.game-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.game-actions button{flex:1;min-width:100px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#170d1d;border-top:1px solid #542542;display:flex;justify-content:center;gap:5px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;border:0;color:#cbb8d1;padding:7px 12px;font-size:12px}
+nav button b{display:block;font-size:19px;margin-bottom:3px}
+.notice{color:#f3c6d7;font-size:12px;margin-top:12px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #75405f;background:#160d1c;color:#fff;margin:8px 0}
+footer{text-align:center;color:#8f7897;font-size:11px;margin:25px 0}
+</style>
+</head>
+<body>
+<header><h1>SEINT DEP BOT</h1><p>YOUR GAMING EXPERIENCE</p></header>
+<div class="wrap">
+  <section id="home" class="page active">
+    <div class="balance"><small>ТВОИ ИГРОВЫЕ ОЧКИ</small><strong id="balance">100 DEP</strong><button onclick="dailyBonus()">Забрать ежедневный бонус</button></div>
+    <h2 class="section-title">Игровой раздел</h2>
+    <div class="grid">
+      <button class="tile" onclick="openGame('Курочка','🐔')"><span>🐔</span>Курочка<small>Пошаговая мини-игра</small></button>
+      <button class="tile" onclick="openGame('Краш','💥')"><span>💥</span>Краш<small>Аркадный режим</small></button>
+      <button class="tile" onclick="openGame('Ракета','🚀')"><span>🚀</span>Ракета<small>Поймай момент</small></button>
+      <button class="tile" onclick="openGame('Minecraft','⛏️')"><span>⛏️</span>Minecraft<small>Мини-задание</small></button>
+      <button class="tile" onclick="openGame('Минёр','💣')"><span>💣</span>Минёр<small>Найди безопасные клетки</small></button>
+      <button class="tile" onclick="openGame('50/50','🎲')"><span>🎲</span>50/50<small>Случайный выбор</small></button>
+    </div>
+    <h2 class="section-title">Другие разделы</h2>
+    <div class="grid">
+      <button class="tile" onclick="showPage('profile')"><span>👤</span>Профиль</button>
+      <button class="tile" onclick="showPage('history')"><span>📜</span>История</button>
+      <button class="tile" onclick="showPage('tasks')"><span>🎯</span>Задания</button>
+      <button class="tile" onclick="showPage('shop')"><span>🎁</span>Бонусы</button>
+    </div>
+  </section>
+
+  <section id="game" class="page">
+    <button class="back" onclick="showPage('home')">← Назад</button>
+    <div class="panel" style="text-align:center">
+      <div id="gameEmoji" style="font-size:48px">🎮</div>
+      <h2 id="gameName">Игра</h2>
+      <p class="muted">Демо-режим на бесплатных игровых очках. Здесь нет денежных ставок, покупок или вывода выигрышей.</p>
+      <div id="gameResult" class="panel">Выбери действие, чтобы начать.</div>
+      <div class="game-actions"><button class="action" onclick="playGame()">Играть</button><button class="action" onclick="showPage('home')">В меню</button></div>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <button class="back" onclick="showPage('home')">← Назад</button>
+    <div class="panel"><h2>👤 Профиль</h2><p>Игрок SEINT DEP BOT</p><p class="muted">Текущий баланс: <b id="profileBalance">100 DEP</b></p><p class="muted">Это локальный демонстрационный профиль на данном устройстве.</p></div>
+  </section>
+  <section id="history" class="page">
+    <button class="back" onclick="showPage('home')">← Назад</button>
+    <div class="panel"><h2>📜 История</h2><div id="historyList" class="muted">Пока операций нет.</div></div>
+  </section>
+  <section id="tasks" class="page">
+    <button class="back" onclick="showPage('home')">← Назад</button>
+    <div class="panel"><h2>🎯 Задания</h2><p class="muted">Заходи каждый день и забирай бесплатные очки.</p><button class="action" onclick="dailyBonus()">Получить бонус +10 DEP</button></div>
+  </section>
+  <section id="shop" class="page">
+    <button class="back" onclick="showPage('home')">← Назад</button>
+    <div class="panel"><h2>🎁 Бонусы</h2><p class="muted">Бесплатные бонусы доступны в демо-режиме. Денежные пополнения не подключены.</p><button class="action" onclick="dailyBonus()">Получить +10 DEP</button></div>
+  </section>
+  <footer>SEINT DEP BOT © 2026</footer>
+</div>
+<nav>
+  <button onclick="showPage('home')"><b>🏠</b>Главная</button>
+  <button onclick="showPage('tasks')"><b>🎯</b>Задания</button>
+  <button onclick="showPage('history')"><b>📜</b>История</button>
+  <button onclick="showPage('profile')"><b>👤</b>Профиль</button>
+</nav>
+<script>
+let points=100, currentGame='Игра', lastBonus='';
+function updateBalance(){document.getElementById('balance').textContent=points+' DEP';document.getElementById('profileBalance').textContent=points+' DEP'}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function openGame(name,emoji){currentGame=name;document.getElementById('gameName').textContent=name;document.getElementById('gameEmoji').textContent=emoji;document.getElementById('gameResult').textContent='Нажми «Играть», чтобы получить результат мини-игры.';showPage('game')}
+function addHistory(message){let el=document.getElementById('historyList');if(el.textContent==='Пока операций нет.')el.textContent='';let p=document.createElement('p');p.textContent=message;el.prepend(p)}
+function dailyBonus(){let today=new Date().toDateString();if(lastBonus===today){alert('Ежедневный бонус уже получен!');return}lastBonus=today;points+=10;updateBalance();addHistory('Ежедневный бонус: +10 DEP');alert('Получено +10 DEP!')}
+function playGame(){let messages=['Отличный раунд!','Попробуй ещё раз!','Новый игровой результат готов.','Здорово, ты сыграл раунд!'];let msg=messages[Math.floor(Math.random()*messages.length)];document.getElementById('gameResult').textContent=msg+' Это бесплатный игровой режим.';addHistory('Раунд: '+currentGame)}
+updateBalance();
+</script>
+</body>
+</html>
