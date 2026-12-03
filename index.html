@@ -1,134 +1,76 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10070d">
-<title>SEINT DEP • обновление кнопок</title>
+<meta name="theme-color" content="#100711">
+<title>SEINT DEP BOT</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0b070c;--panel:#160d17;--panel2:#211020;--line:#382039;--red:#ff315c;--pink:#ff4b91;--gold:#ffd36a;--muted:#a995a8;--white:#fff8fc;--green:#75e4b0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#4b123b 0,#1a0b1c 32%,#0b070c 72%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100vh;padding:16px 15px 34px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #482442;background:linear-gradient(135deg,#251126,#160d18 70%);border-radius:20px;box-shadow:0 12px 35px #0008,inset 0 1px #ffffff12}
-.user{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ff315c,#8d35b5);display:grid;place-items:center;font-size:23px;font-weight:900;overflow:hidden;flex-shrink:0;border:1px solid #ff9bb6}.avatar img{width:100%;height:100%;object-fit:cover}.username{font-weight:850;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.balance{border:1px solid #72512c;background:linear-gradient(135deg,#3a2817,#21170f);border-radius:14px;padding:9px 12px;text-align:right;flex-shrink:0}.balance small{display:block;color:#d9b978;font-size:9px;letter-spacing:1.3px;font-weight:800}.balance strong{font-size:18px;color:var(--gold)}
-.brand{margin:25px 3px 6px;font-size:11px;letter-spacing:3px;color:#d88bb6;font-weight:900}.welcome{font-size:27px;font-weight:950;letter-spacing:-1px;margin:0 3px 5px}.welcome span{color:var(--pink)}.desc{margin:0 3px 21px;color:var(--muted);font-size:12px}
-.menu{display:grid;gap:12px}.menu-card{position:relative;overflow:hidden;width:100%;min-height:105px;text-align:left;border-radius:21px;padding:18px 17px;border:1px solid #552640;background:linear-gradient(110deg,#35152b,#1b101e 68%);box-shadow:0 10px 25px #0006;display:flex;align-items:center;gap:15px;transition:transform .15s,border-color .15s}.menu-card:active,.game-card:active{transform:scale(.985)}.menu-card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-45px;top:-65px;background:#ff3b7714;filter:blur(4px)}.menu-icon{width:59px;height:59px;border-radius:18px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#ff315c,#9b2e8e);box-shadow:0 7px 22px #f3266540;flex-shrink:0}.menu-copy{flex:1;min-width:0}.menu-copy b{display:block;font-size:18px;font-weight:950;letter-spacing:.4px}.menu-copy span{display:block;color:#bca7b9;font-size:11px;margin-top:5px}.arrow{font-size:24px;color:#d48bb4;z-index:1}
-.menu-card.secondary{min-height:88px;background:linear-gradient(110deg,#211528,#150e19);border-color:#3d2b46}.secondary .menu-icon{width:49px;height:49px;font-size:23px;background:linear-gradient(145deg,#6e35a1,#34205b);box-shadow:none}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 13px}.section-head h2{font-size:19px;margin:0;font-weight:950}.back{background:#251528;border:1px solid #51334e;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800;color:#f5c6df}
-.page{display:none}.page.active{display:block}.home.active{display:block}.page-title{font-size:25px;font-weight:950;margin:24px 2px 5px}.page-sub{font-size:12px;color:var(--muted);margin:0 2px 18px}
-.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.game-card{min-height:154px;text-align:left;border:1px solid #48263f;border-radius:19px;padding:14px;background:linear-gradient(145deg,#251327,#130d17);box-shadow:0 9px 22px #0005;display:flex;flex-direction:column;justify-content:space-between}.game-art{height:75px;border-radius:14px;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle at 50% 30%,#71304f,#29172d 68%);border:1px solid #65364e}.game-card b{display:block;font-size:13px;margin-top:10px}.game-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.info-box{border:1px solid #4a2c49;border-radius:18px;background:linear-gradient(145deg,#211326,#140e18);padding:17px;margin:12px 0}.info-box h3{margin:0 0 6px;font-size:16px}.info-box p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.action{width:100%;padding:14px;border-radius:14px;background:linear-gradient(100deg,#ff315c,#b82b9a);font-weight:900;box-shadow:0 8px 20px #f12b6540;margin-top:13px}.action:disabled{opacity:.45}
-.task{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #3e2a43;border-radius:16px;background:#1a111e;margin:10px 0}.task-icon{width:42px;height:42px;display:grid;place-items:center;background:#302039;border-radius:13px;font-size:21px}.task-info{flex:1}.task-info b{font-size:13px}.task-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.reward{color:var(--gold);font-size:12px;font-weight:900;white-space:nowrap}
-.game-screen{display:none}.game-screen.active{display:block}.playfield{height:235px;border-radius:20px;border:1px solid #59304e;background:radial-gradient(circle at 50% 45%,#46203e,#170e1d 70%);display:grid;place-items:center;margin:14px 0;position:relative;overflow:hidden}.big-emoji{font-size:76px;filter:drop-shadow(0 8px 18px #0008)}.game-status{text-align:center;color:#f4c5dc;font-size:13px;min-height:20px}.score{text-align:center;font-size:13px;color:var(--muted);margin:8px}.score strong{color:var(--gold);font-size:20px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls .action{margin:0}.plain{background:#2a1b2e;border:1px solid #563a58;box-shadow:none}.tap-target{width:110px;height:110px;border-radius:50%;background:linear-gradient(145deg,#ff4d78,#9d2d9d);font-size:42px;box-shadow:0 0 45px #f52d7b55}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;padding:14px}.memory-cell{aspect-ratio:1;border-radius:12px;background:#39213c;border:1px solid #71436e;font-size:24px}.memory-cell.open{background:#6b2d61}.notice{font-size:10px;color:#8f7d90;text-align:center;margin:22px 4px 0;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b1930;border:1px solid #75446d;border-radius:13px;padding:11px 16px;font-size:12px;box-shadow:0 10px 35px #0009;display:none;z-index:9;max-width:90%;text-align:center}
-@media(min-width:520px){.app{padding-top:22px}.menu-card{min-height:112px}}
+:root{--bg:#0c080f;--panel:#1b1020;--panel2:#26122c;--red:#ff315b;--pink:#ff3d9a;--gold:#ffd45c;--muted:#a99baa;--line:#44234b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#48204c 0,#160d1b 42%,var(--bg) 78%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:520px;margin:auto;padding:14px 14px 32px}
+.profile{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #66304e;border-radius:18px;background:linear-gradient(135deg,#29132d,#17101d);box-shadow:0 0 22px #e42c6920}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ff315b,#8d31d9);display:grid;place-items:center;font-size:23px;overflow:hidden;border:2px solid #ff7296}
+.avatar img{width:100%;height:100%;object-fit:cover}.who{flex:1;min-width:0}.name{font-weight:800;font-size:16px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.balance{font-weight:900;color:var(--gold);font-size:17px;white-space:nowrap}
+.brand{text-align:center;font-weight:1000;letter-spacing:3px;font-size:23px;margin:24px 0 5px;text-shadow:0 0 18px #ff315b88}.tag{text-align:center;color:#c2aebe;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+.menu{display:grid;gap:13px}.big{width:100%;min-height:86px;border-radius:19px;text-align:left;padding:16px 18px;display:flex;align-items:center;gap:15px;background:linear-gradient(115deg,#35152e,#1c1024);border:1px solid #74304f;box-shadow:0 8px 24px #0007;transition:.15s}.big:active,.game:active,.action:active{transform:scale(.98)}.big.primary{background:linear-gradient(110deg,#a80e3c,#5d1b75 75%,#27132f);border-color:#ff557b;box-shadow:0 0 22px #ff315b36}.emoji{font-size:32px;width:44px;text-align:center}.big b{display:block;font-size:19px;letter-spacing:1px}.big small{display:block;color:#d4b9ce;margin-top:5px;font-size:11px}.arrow{margin-left:auto;color:#ff7a9a;font-size:24px}
+.topline{display:flex;align-items:center;gap:12px;margin:23px 0 17px}.back{background:#2a162e;border:1px solid #60304f;border-radius:12px;padding:10px 14px;font-weight:700}.heading{font-size:20px;font-weight:900;letter-spacing:1px}.hint{color:var(--muted);font-size:12px;margin:-7px 0 15px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}.game{min-height:138px;border-radius:18px;padding:15px;text-align:left;background:linear-gradient(145deg,#2c142f,#15101b);border:1px solid #66304f;box-shadow:0 7px 18px #0006}.game .gicon{font-size:34px}.game b{display:block;margin-top:10px;font-size:15px}.game small{display:block;color:#bba9bd;margin-top:5px;font-size:11px}
+.panel{border:1px solid #63304e;background:linear-gradient(145deg,#241329,#130e19);border-radius:20px;padding:18px;box-shadow:0 10px 28px #0007}.gamearea{text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.bigvisual{font-size:68px;filter:drop-shadow(0 0 14px #ff3d8a55)}.status{color:#f5c5d8;font-weight:700;min-height:20px}.score{font-size:14px;color:var(--gold);font-weight:800}.actions{display:flex;gap:10px;margin-top:14px}.action{flex:1;padding:14px;border-radius:13px;font-weight:900;background:linear-gradient(110deg,#a91548,#6c2180);border:1px solid #ff6389}.action.secondary{background:#28172d;border-color:#63304e}.action:disabled{opacity:.45;cursor:default}
+.cellgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:100%;max-width:340px}.cell{aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,#58234c,#25132d);border:1px solid #9c3c69;font-size:23px}.cell.open{background:#211b2b;border-color:#57415c}
+.hidden{display:none!important}.notice{font-size:11px;color:#9e8da1;text-align:center;margin-top:17px;line-height:1.5}
+@keyframes fly{0%{transform:translate(0,22px) rotate(-8deg)}100%{transform:translate(28px,-75px) rotate(12deg)}}@keyframes spin{to{transform:rotate(720deg)}}@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-45px)}}@keyframes swing{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(28deg)}}.flying{animation:fly 1s ease-in-out infinite alternate}.spinning{animation:spin .7s ease-in-out}.hopping{animation:hop .45s ease-in-out}.swinging{animation:swing .35s ease-in-out}
 </style>
 </head>
-<body>
-<div class="app">
-<header class="top">
- <div class="user"><div class="avatar" id="avatar">S</div><div style="min-width:0"><div class="username" id="username">Игрок</div><div class="sub" id="userhandle">Добро пожаловать</div></div></div>
- <div class="balance"><small>ВАШ БАЛАНС</small><strong><span id="balance">0</span> G</strong></div>
-</header>
-
-<main id="home" class="home page active">
- <div class="brand">SEINT DEP • ARCADE</div>
- <h1 class="welcome">ГЛАВНОЕ <span>МЕНЮ</span></h1>
- <p class="desc">Выбирай раздел и забирай игровые награды</p>
- <div class="menu">
-  <button class="menu-card" data-action="showPage" data-page="games"><div class="menu-icon">🎮</div><div class="menu-copy"><b>ИГРЫ</b><span>Все доступные мини-игры</span></div><div class="arrow">›</div></button>
-  <button class="menu-card secondary" data-action="showPage" data-page="bonus"><div class="menu-icon">🎁</div><div class="menu-copy"><b>ХАЛЯВА</b><span>Ежедневный бесплатный бонус</span></div><div class="arrow">›</div></button>
-  <button class="menu-card secondary" data-action="showPage" data-page="tasks"><div class="menu-icon">📋</div><div class="menu-copy"><b>ЗАДАНИЯ</b><span>Выполняй задания и получай G</span></div><div class="arrow">›</div></button>
- </div>
- <p class="notice">G — бесплатные игровые очки. Они не продаются, не обмениваются на деньги и не используются для ставок.</p>
+<body><main class="wrap">
+<header class="profile"><div class="avatar" id="avatar">👤</div><div class="who"><div class="name" id="player">Игрок</div><div class="sub" id="username">SEINT DEP PLAYER</div></div><div class="balance"><span id="gold">0</span> G</div></header>
+<div id="home"><div class="brand">SEINT DEP</div><div class="tag">GAME CENTER</div><div class="menu">
+<button class="big primary" data-page="games"><span class="emoji">🎮</span><span><b>ИГРЫ</b><small>Все доступные игры</small></span><span class="arrow">›</span></button>
+<button class="big" data-page="bonus"><span class="emoji">🎁</span><span><b>ХАЛЯВА</b><small>Ежедневные бесплатные награды</small></span><span class="arrow">›</span></button>
+<button class="big" data-page="tasks"><span class="emoji">📋</span><span><b>ЗАДАНИЯ</b><small>Выполняй задания и получай G</small></span><span class="arrow">›</span></button>
+</div><div class="notice">Игровые очки бесплатные и не имеют денежной стоимости.</div></div>
+<section id="gamesPage" class="hidden"><div class="topline"><button class="back" data-home>← Назад</button><div class="heading">ВСЕ ИГРЫ</div></div><div class="hint">Выбери игру, чтобы начать</div><div class="games">
+<button class="game" data-game="rocket"><span class="gicon">🚀</span><b>ROCKET</b><small>Полет ракеты</small></button>
+<button class="game" data-game="coin"><span class="gicon">🪙</span><b>COIN FLIP</b><small>Подбрось монету</small></button>
+<button class="game" data-game="chicken"><span class="gicon">🐔</span><b>CHICKEN ROAD</b><small>Переходи дорогу</small></button>
+<button class="game" data-game="miner"><span class="gicon">⛏️</span><b>BLOCK MINER</b><small>Добывай руду</small></button>
+<button class="game" data-game="mines"><span class="gicon">💎</span><b>MINES</b><small>Ищи кристаллы</small></button>
+</div></section>
+<section id="gamePage" class="hidden"><div class="topline"><button class="back" data-games>← Игры</button><div class="heading" id="gameTitle">ИГРА</div></div><div class="panel"><div class="gamearea"><div class="bigvisual" id="visual">🎮</div><div class="status" id="status">Нажми «Начать»</div><div class="score" id="roundScore">Очки раунда: 0 G</div><div id="minesGrid" class="cellgrid hidden"></div></div><div class="actions"><button class="action" id="mainAction">НАЧАТЬ</button><button class="action secondary hidden" id="collectAction">ЗАБРАТЬ G</button></div></div><div class="notice">Без ставок и списания баланса. Начисляются только бесплатные игровые очки.</div></section>
+<section id="bonusPage" class="hidden"><div class="topline"><button class="back" data-home>← Назад</button><div class="heading">ХАЛЯВА</div></div><div class="panel"><div class="gamearea"><div class="bigvisual">🎁</div><div class="status">Ежедневный бонус</div><div class="score">+10 G</div></div><button class="action" id="bonusBtn">ЗАБРАТЬ БОНУС</button></div></section>
+<section id="tasksPage" class="hidden"><div class="topline"><button class="back" data-home>← Назад</button><div class="heading">ЗАДАНИЯ</div></div><div class="panel"><p>🎮 Открой любую игру — <b>+5 G</b></p><p>⛏️ Сделай 3 удара киркой — <b>+10 G</b></p><p>🎁 Забери ежедневный бонус — <b>+5 G</b></p><div class="notice">Задания обновляются ежедневно.</div></div></section>
 </main>
-
-<section id="games" class="page">
- <div class="section-head"><div><div class="page-title">ИГРЫ</div><p class="page-sub">Выбери игру и проверь свои навыки</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
- <div class="game-grid">
-  <button class="game-card" data-action="openGame" data-game="tap"><div class="game-art">⚡</div><div><b>РЕАКЦИЯ</b><small>Успей нажать вовремя</small></div></button>
-  <button class="game-card" data-action="openGame" data-game="memory"><div class="game-art">🧠</div><div><b>ПАМЯТЬ</b><small>Найди одинаковые пары</small></div></button>
-  <button class="game-card" data-action="openGame" data-game="miner"><div class="game-art">⛏️</div><div><b>БЛОК МАЙНЕР</b><small>Собирай кристаллы</small></div></button>
-  <button class="game-card" data-action="openGame" data-game="runner"><div class="game-art">🐾</div><div><b>РАННЕР</b><small>Прыгай через препятствия</small></div></button>
- </div>
- <div id="gameDetail" class="game-screen">
-  <div class="section-head"><h2 id="gameTitle">Игра</h2><button class="back" data-action="closeGame">← Игры</button></div>
-  <div class="playfield" id="playfield"><div class="big-emoji" id="gameEmoji">⚡</div></div>
-  <div class="game-status" id="gameStatus">Нажми «Старт», чтобы начать</div>
-  <div class="score">Очки раунда: <strong id="roundScore">0</strong></div>
-  <div class="controls"><button class="action" id="startBtn" data-action="startGame">СТАРТ</button><button class="action plain" data-action="claimScore">ЗАБРАТЬ G</button></div>
- </div>
-</section>
-
-<section id="bonus" class="page">
- <div class="section-head"><div><div class="page-title">ХАЛЯВА 🎁</div><p class="page-sub">Бесплатный бонус каждый день</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
- <div class="info-box"><h3>Ежедневная награда</h3><p>Заходи каждый день и получай бесплатные игровые очки. Награда доступна один раз в сутки.</p><div style="font-size:36px;font-weight:950;color:var(--gold);margin:17px 0 2px">+10 G</div><div id="bonusState" class="sub">Сегодняшний бонус ждёт тебя</div><button class="action" id="bonusBtn" data-action="claimDaily">ЗАБРАТЬ БОНУС</button></div>
- <div class="info-box"><h3>Серия входов</h3><p>Возвращайся завтра за следующим ежедневным бонусом.</p><div style="display:flex;gap:7px;margin-top:14px"><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span></div></div>
-</section>
-
-<section id="tasks" class="page">
- <div class="section-head"><div><div class="page-title">ЗАДАНИЯ 📋</div><p class="page-sub">Простые задания за игровые награды</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
- <div class="task"><div class="task-icon">🎮</div><div class="task-info"><b>Открой любую игру</b><small>Зайди в раздел игр и начни раунд</small></div><div class="reward">+5 G</div></div>
- <div class="task"><div class="task-icon">⛏️</div><div class="task-info"><b>Собери 5 кристаллов</b><small>Сыграй в «Блок Майнер»</small></div><div class="reward">+10 G</div></div>
- <div class="task"><div class="task-icon">🎁</div><div class="task-info"><b>Забери ежедневный бонус</b><small>Получай награду в разделе «Халява»</small></div><div class="reward">+5 G</div></div>
- <p class="notice">Задания и награды сохраняются на этом устройстве.</p>
-</section>
-</div>
-<div class="toast" id="toast"></div>
-<style>.day{flex:1;text-align:center;padding:10px 0;border-radius:10px;background:#2b1a2d;border:1px solid #573653;color:#f4c5dc;font-weight:900;font-size:12px}</style>
 <script>
-const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#10070d');tg.setBackgroundColor('#10070d')}catch(e){}}
-const tgUser=tg?.initDataUnsafe?.user;
-if(tgUser){document.getElementById('username').textContent=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||'Игрок';document.getElementById('userhandle').textContent=tgUser.username?'@'+tgUser.username:'Профиль Telegram';if(tgUser.photo_url){document.getElementById('avatar').innerHTML='<img src="'+tgUser.photo_url+'" alt="">'}else{document.getElementById('avatar').textContent=(tgUser.first_name||'S')[0].toUpperCase()}}
-let balance=Number(localStorage.getItem('seint_balance')||0),round=0,game='',gameTimer=null,gameActive=false,minerCount=0,runnerCount=0,memFirst=null,memLock=false,memPairs=0;
-function renderBalance(){document.getElementById('balance').textContent=balance}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2300)}
-function addBalance(n){balance+=n;localStorage.setItem('seint_balance',balance);renderBalance()}
-renderBalance();
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('gameDetail').classList.remove('active');if(id==='bonus')updateBonus()}
-function openGame(id){game=id;round=0;document.getElementById('roundScore').textContent='0';document.getElementById('gameDetail').classList.add('active');document.getElementById('gameStatus').textContent='Нажми «Старт», чтобы начать';document.getElementById('startBtn').disabled=false;document.getElementById('startBtn').textContent='СТАРТ';document.getElementById('playfield').innerHTML='<div class="big-emoji" id="gameEmoji">'+({tap:'⚡',memory:'🧠',miner:'⛏️',runner:'🐾'}[id])+'</div>';document.getElementById('gameTitle').textContent=({tap:'РЕАКЦИЯ',memory:'ПАМЯТЬ',miner:'БЛОК МАЙНЕР',runner:'РАННЕР'}[id]);}
-function closeGame(){stopGame();document.getElementById('gameDetail').classList.remove('active')}
-function stopGame(){clearInterval(gameTimer);gameActive=false}
-function setRound(n){round=n;document.getElementById('roundScore').textContent=round}
-function startGame(){stopGame();setRound(0);gameActive=true;document.getElementById('startBtn').disabled=true;document.getElementById('startBtn').textContent='ИДЁТ ИГРА';if(game==='tap')startTap();if(game==='memory')startMemory();if(game==='miner')startMiner();if(game==='runner')startRunner()}
-function finishGame(msg){stopGame();document.getElementById('gameStatus').textContent=msg;document.getElementById('startBtn').disabled=false;document.getElementById('startBtn').textContent='ЕЩЁ РАЗ'}
-function claimScore(){if(round<=0){toast('Сначала набери очки в игре');return}addBalance(round);toast('Начислено '+round+' G');setRound(0);document.getElementById('gameStatus').textContent='Награда добавлена на баланс';}
-function startTap(){let wait=1200+Math.random()*2200;document.getElementById('gameStatus').textContent='Жди зелёный сигнал…';document.getElementById('playfield').innerHTML='<div class="big-emoji">🔴</div>';gameTimer=setTimeout(()=>{if(!gameActive)return;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="tapHit">⚡</button>';document.getElementById('gameStatus').textContent='ЖМИ СЕЙЧАС!';gameTimer=setTimeout(()=>{if(gameActive)finishGame('Время вышло! Попробуй ещё раз.');},1600)},wait)}
-function tapHit(){if(!gameActive||game!=='tap')return;setRound(10);finishGame('Отличная реакция! +10 очков раунда')}
-function startMiner(){minerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="mineHit">⛏️</button>';document.getElementById('gameStatus').textContent='Нажимай на кирку и собирай кристаллы';gameTimer=setTimeout(()=>finishGame('Раунд завершён!'),20000)}
-function mineHit(){if(!gameActive||game!=='miner')return;minerCount++;setRound(minerCount*2);document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="mineHit">'+(minerCount%3===0?'💎':'⛏️')+'</button>';document.getElementById('gameStatus').textContent='Собрано кристаллов: '+minerCount;if(minerCount>=5)document.getElementById('gameStatus').textContent='Отлично! Уже 5 кристаллов — продолжай!'}
-function startRunner(){runnerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="runnerJump">🐾</button>';document.getElementById('gameStatus').textContent='Нажимай, чтобы перепрыгивать препятствия';gameTimer=setInterval(()=>{if(!gameActive)return;runnerCount++;setRound(runnerCount*2);document.getElementById('gameStatus').textContent='Пройдено препятствий: '+runnerCount;if(runnerCount>=10)finishGame('Победа! Отличная дистанция.');},1300)}
-function runnerJump(){if(!gameActive||game!=='runner')return;document.getElementById('gameEmoji')?.animate([{transform:'translateY(0)'},{transform:'translateY(-45px)'},{transform:'translateY(0)'}],{duration:420});}
-function startMemory(){let icons=['🍒','🍋','🍇','🍉','⭐','💎','🍀','🔥'];let arr=[...icons,...icons].sort(()=>Math.random()-.5);memFirst=null;memLock=false;memPairs=0;document.getElementById('playfield').innerHTML='<div class="memory-grid">'+arr.map((v,i)=>'<button class="memory-cell" data-v="'+v+'" data-action="flipMemory">❔</button>').join('')+'</div>';document.getElementById('gameStatus').textContent='Открой все одинаковые пары';}
-function flipMemory(el){if(!gameActive||memLock||el.classList.contains('open')||el.dataset.done)return;el.textContent=el.dataset.v;el.classList.add('open');if(!memFirst){memFirst=el;return}if(memFirst.dataset.v===el.dataset.v){memFirst.dataset.done='1';el.dataset.done='1';memFirst=null;memPairs++;setRound(memPairs*5);if(memPairs===8)finishGame('Все пары найдены! Молодец!')}else{memLock=true;let prev=memFirst;memFirst=null;setTimeout(()=>{prev.textContent='❔';el.textContent='❔';prev.classList.remove('open');el.classList.remove('open');memLock=false},650)}}
-function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function updateBonus(){let done=localStorage.getItem('seint_bonus_day')===today();document.getElementById('bonusBtn').disabled=done;document.getElementById('bonusBtn').textContent=done?'УЖЕ ПОЛУЧЕНО':'ЗАБРАТЬ БОНУС';document.getElementById('bonusState').textContent=done?'Сегодня ты уже забрал награду':'Сегодняшний бонус ждёт тебя'}
-function claimDaily(){if(localStorage.getItem('seint_bonus_day')===today()){toast('Бонус уже получен');return}localStorage.setItem('seint_bonus_day',today());addBalance(10);updateBonus();toast('Ты получил +10 G!')}
-updateBonus();
-
-/* Central click handling: works in ordinary browsers and Telegram WebView */
-document.addEventListener('click', function(event){
-  const button = event.target.closest('[data-action]');
-  if(!button) return;
-  const action = button.dataset.action;
-  try {
-    if(action === 'showPage') showPage(button.dataset.page);
-    else if(action === 'openGame') openGame(button.dataset.game);
-    else if(action === 'closeGame') closeGame();
-    else if(action === 'startGame') startGame();
-    else if(action === 'claimScore') claimScore();
-    else if(action === 'claimDaily') claimDaily();
-    else if(action === 'tapHit') tapHit();
-    else if(action === 'mineHit') mineHit();
-    else if(action === 'runnerJump') runnerJump();
-    else if(action === 'flipMemory') flipMemory(button);
-  } catch(error) {
-    console.error('SEINT action error:', error);
-    toast('Не удалось выполнить действие. Обнови страницу.');
-  }
+(()=>{
+const $=id=>document.getElementById(id);
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){$('player').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Игрок';$('username').textContent=u.username?'@'+u.username:'Игрок Telegram';if(u.photo_url)$('avatar').innerHTML='<img src="'+u.photo_url+'" alt="">';}}
+let balance=Number(localStorage.getItem('seint_gold')||0),round=0,game='',timer=null,step=0,trap=-1,opened=[],running=false;
+function save(){localStorage.setItem('seint_gold',balance);$('gold').textContent=balance;}
+function show(id){['home','gamesPage','gamePage','bonusPage','tasksPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function add(n){balance+=n;save();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){show(({games:'gamesPage',bonus:'bonusPage',tasks:'tasksPage'})[b.dataset.page]);return;}if(b.hasAttribute('data-home')){show('home');return;}if(b.hasAttribute('data-games')){show('gamesPage');return;}if(b.dataset.game){startGame(b.dataset.game);return;}});
+function setup(title,icon,status){game=title;$('gameTitle').textContent=title;$('visual').textContent=icon;$('visual').className='bigvisual';$('status').textContent=status;$('roundScore').textContent='Очки раунда: 0 G';$('minesGrid').classList.add('hidden');$('mainAction').textContent='НАЧАТЬ';$('mainAction').disabled=false;$('collectAction').classList.add('hidden');round=0;running=false;clearInterval(timer);show('gamePage');}
+function update(){ $('roundScore').textContent='Очки раунда: '+round+' G';}
+function collect(){if(round>0){add(round);round=0;update();$('status').textContent='Очки добавлены на баланс!';$('collectAction').classList.add('hidden');}}
+$('collectAction').addEventListener('click',collect);
+function startGame(g){
+if(g==='rocket'){setup('ROCKET','🚀','Отсчёт 10 секунд');$('mainAction').textContent='ЗАПУСТИТЬ';}
+if(g==='coin'){setup('COIN FLIP','🪙','Подбрось монету');$('mainAction').textContent='ПОДБРОСИТЬ';}
+if(g==='chicken'){setup('CHICKEN ROAD','🐔','Помоги курице перейти дорогу');$('mainAction').textContent='ШАГ ВПЕРЁД';}
+if(g==='miner'){setup('BLOCK MINER','⛏️','Нажимай, чтобы добывать руду');$('mainAction').textContent='УДАРИТЬ КИРКОЙ';}
+if(g==='mines'){setup('MINES','💎','Найди кристаллы');$('mainAction').textContent='НОВАЯ ИГРА';$('minesGrid').classList.remove('hidden');}
+}
+$('mainAction').addEventListener('click',()=>{
+if(game==='ROCKET'){if(!running){running=true;let count=10;$('status').textContent='Старт через '+count+'...';$('mainAction').disabled=true;timer=setInterval(()=>{count--;$('status').textContent=count>0?'Старт через '+count+'...':'РАКЕТА ВЗЛЕТЕЛА!';if(count<=0){clearInterval(timer);$('visual').classList.add('flying');let left=7+Math.floor(Math.random()*8),ticks=0;timer=setInterval(()=>{ticks++;round+=2;update();$('status').textContent='Ракета летит • '+(1+ticks*.2).toFixed(1)+'x';$('collectAction').classList.remove('hidden');if(ticks>=left){clearInterval(timer);running=false;$('visual').classList.remove('flying');$('status').textContent='💥 Полёт завершён! Раунд закончен';$('mainAction').disabled=false;$('mainAction').textContent='ЕЩЁ РАЗ';}},850);}},1000);}else{startGame('rocket');}}
+else if(game==='COIN FLIP'){$('visual').classList.add('spinning');$('status').textContent='Монета вращается...';$('mainAction').disabled=true;setTimeout(()=>{$('visual').classList.remove('spinning');$('visual').textContent=Math.random()<.5?'🪙':'🌟';$('status').textContent=Math.random()<.5?'Выпала решка!':'Выпал орёл!';round+=5;update();$('collectAction').classList.remove('hidden');$('mainAction').disabled=false;},750);}
+else if(game==='CHICKEN ROAD'){if(Math.random()<.22){$('visual').textContent='🚗';$('status').textContent='Машина проехала! Раунд завершён';running=false;$('mainAction').textContent='ЕЩЁ РАЗ';$('collectAction').classList.remove('hidden');}else{$('visual').textContent='🐔';$('visual').classList.add('hopping');setTimeout(()=>$('visual').classList.remove('hopping'),500);round+=5;update();$('status').textContent='Успешный шаг!';$('collectAction').classList.remove('hidden');}}
+else if(game==='BLOCK MINER'){ $('visual').classList.add('swinging');setTimeout(()=>$('visual').classList.remove('swinging'),380);$('status').textContent=['⛏️ Камень добыт!','💎 Найден кристалл!','🟨 Найдена руда!'][Math.floor(Math.random()*3)];round+=5;update();$('collectAction').classList.remove('hidden');}
+else if(game==='MINES'){const grid=$('minesGrid');if(!grid.children.length){trap=Math.floor(Math.random()*25);opened=[];for(let i=0;i<25;i++){let c=document.createElement('button');c.className='cell';c.textContent='?';c.addEventListener('click',()=>{if(c.classList.contains('open'))return;c.classList.add('open');if(i===trap){c.textContent='💥';$('status').textContent='Ловушка! Раунд завершён';round=0;update();[...grid.children].forEach((x,j)=>{if(j===trap)x.textContent='💥';x.disabled=true;});$('collectAction').classList.add('hidden');}else{c.textContent='💎';round+=5;update();$('status').textContent='Кристалл найден!';$('collectAction').classList.remove('hidden');}});grid.appendChild(c);}}else{grid.innerHTML='';startGame('mines');}}
 });
-</script>
-</body>
-</html>
+$('bonusBtn').addEventListener('click',()=>{let today=new Date().toDateString();if(localStorage.getItem('seint_bonus')===today){$('bonusBtn').textContent='УЖЕ ПОЛУЧЕНО';return;}localStorage.setItem('seint_bonus',today);add(10);$('bonusBtn').textContent='ПОЛУЧЕНО +10 G';});
+save();
+})();
+</script></body></html>
