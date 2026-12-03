@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10070d">
-<title>SEINT DEP</title>
+<title>SEINT DEP • обновление кнопок</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#0b070c;--panel:#160d17;--panel2:#211020;--line:#382039;--red:#ff315c;--pink:#ff4b91;--gold:#ffd36a;--muted:#a995a8;--white:#fff8fc;--green:#75e4b0}
@@ -38,38 +38,38 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:520px;m
  <h1 class="welcome">ГЛАВНОЕ <span>МЕНЮ</span></h1>
  <p class="desc">Выбирай раздел и забирай игровые награды</p>
  <div class="menu">
-  <button class="menu-card" onclick="showPage('games')"><div class="menu-icon">🎮</div><div class="menu-copy"><b>ИГРЫ</b><span>Все доступные мини-игры</span></div><div class="arrow">›</div></button>
-  <button class="menu-card secondary" onclick="showPage('bonus')"><div class="menu-icon">🎁</div><div class="menu-copy"><b>ХАЛЯВА</b><span>Ежедневный бесплатный бонус</span></div><div class="arrow">›</div></button>
-  <button class="menu-card secondary" onclick="showPage('tasks')"><div class="menu-icon">📋</div><div class="menu-copy"><b>ЗАДАНИЯ</b><span>Выполняй задания и получай G</span></div><div class="arrow">›</div></button>
+  <button class="menu-card" data-action="showPage" data-page="games"><div class="menu-icon">🎮</div><div class="menu-copy"><b>ИГРЫ</b><span>Все доступные мини-игры</span></div><div class="arrow">›</div></button>
+  <button class="menu-card secondary" data-action="showPage" data-page="bonus"><div class="menu-icon">🎁</div><div class="menu-copy"><b>ХАЛЯВА</b><span>Ежедневный бесплатный бонус</span></div><div class="arrow">›</div></button>
+  <button class="menu-card secondary" data-action="showPage" data-page="tasks"><div class="menu-icon">📋</div><div class="menu-copy"><b>ЗАДАНИЯ</b><span>Выполняй задания и получай G</span></div><div class="arrow">›</div></button>
  </div>
  <p class="notice">G — бесплатные игровые очки. Они не продаются, не обмениваются на деньги и не используются для ставок.</p>
 </main>
 
 <section id="games" class="page">
- <div class="section-head"><div><div class="page-title">ИГРЫ</div><p class="page-sub">Выбери игру и проверь свои навыки</p></div><button class="back" onclick="showPage('home')">← Назад</button></div>
+ <div class="section-head"><div><div class="page-title">ИГРЫ</div><p class="page-sub">Выбери игру и проверь свои навыки</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
  <div class="game-grid">
-  <button class="game-card" onclick="openGame('tap')"><div class="game-art">⚡</div><div><b>РЕАКЦИЯ</b><small>Успей нажать вовремя</small></div></button>
-  <button class="game-card" onclick="openGame('memory')"><div class="game-art">🧠</div><div><b>ПАМЯТЬ</b><small>Найди одинаковые пары</small></div></button>
-  <button class="game-card" onclick="openGame('miner')"><div class="game-art">⛏️</div><div><b>БЛОК МАЙНЕР</b><small>Собирай кристаллы</small></div></button>
-  <button class="game-card" onclick="openGame('runner')"><div class="game-art">🐾</div><div><b>РАННЕР</b><small>Прыгай через препятствия</small></div></button>
+  <button class="game-card" data-action="openGame" data-game="tap"><div class="game-art">⚡</div><div><b>РЕАКЦИЯ</b><small>Успей нажать вовремя</small></div></button>
+  <button class="game-card" data-action="openGame" data-game="memory"><div class="game-art">🧠</div><div><b>ПАМЯТЬ</b><small>Найди одинаковые пары</small></div></button>
+  <button class="game-card" data-action="openGame" data-game="miner"><div class="game-art">⛏️</div><div><b>БЛОК МАЙНЕР</b><small>Собирай кристаллы</small></div></button>
+  <button class="game-card" data-action="openGame" data-game="runner"><div class="game-art">🐾</div><div><b>РАННЕР</b><small>Прыгай через препятствия</small></div></button>
  </div>
  <div id="gameDetail" class="game-screen">
-  <div class="section-head"><h2 id="gameTitle">Игра</h2><button class="back" onclick="closeGame()">← Игры</button></div>
+  <div class="section-head"><h2 id="gameTitle">Игра</h2><button class="back" data-action="closeGame">← Игры</button></div>
   <div class="playfield" id="playfield"><div class="big-emoji" id="gameEmoji">⚡</div></div>
   <div class="game-status" id="gameStatus">Нажми «Старт», чтобы начать</div>
   <div class="score">Очки раунда: <strong id="roundScore">0</strong></div>
-  <div class="controls"><button class="action" id="startBtn" onclick="startGame()">СТАРТ</button><button class="action plain" onclick="claimScore()">ЗАБРАТЬ G</button></div>
+  <div class="controls"><button class="action" id="startBtn" data-action="startGame">СТАРТ</button><button class="action plain" data-action="claimScore">ЗАБРАТЬ G</button></div>
  </div>
 </section>
 
 <section id="bonus" class="page">
- <div class="section-head"><div><div class="page-title">ХАЛЯВА 🎁</div><p class="page-sub">Бесплатный бонус каждый день</p></div><button class="back" onclick="showPage('home')">← Назад</button></div>
- <div class="info-box"><h3>Ежедневная награда</h3><p>Заходи каждый день и получай бесплатные игровые очки. Награда доступна один раз в сутки.</p><div style="font-size:36px;font-weight:950;color:var(--gold);margin:17px 0 2px">+10 G</div><div id="bonusState" class="sub">Сегодняшний бонус ждёт тебя</div><button class="action" id="bonusBtn" onclick="claimDaily()">ЗАБРАТЬ БОНУС</button></div>
+ <div class="section-head"><div><div class="page-title">ХАЛЯВА 🎁</div><p class="page-sub">Бесплатный бонус каждый день</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
+ <div class="info-box"><h3>Ежедневная награда</h3><p>Заходи каждый день и получай бесплатные игровые очки. Награда доступна один раз в сутки.</p><div style="font-size:36px;font-weight:950;color:var(--gold);margin:17px 0 2px">+10 G</div><div id="bonusState" class="sub">Сегодняшний бонус ждёт тебя</div><button class="action" id="bonusBtn" data-action="claimDaily">ЗАБРАТЬ БОНУС</button></div>
  <div class="info-box"><h3>Серия входов</h3><p>Возвращайся завтра за следующим ежедневным бонусом.</p><div style="display:flex;gap:7px;margin-top:14px"><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span></div></div>
 </section>
 
 <section id="tasks" class="page">
- <div class="section-head"><div><div class="page-title">ЗАДАНИЯ 📋</div><p class="page-sub">Простые задания за игровые награды</p></div><button class="back" onclick="showPage('home')">← Назад</button></div>
+ <div class="section-head"><div><div class="page-title">ЗАДАНИЯ 📋</div><p class="page-sub">Простые задания за игровые награды</p></div><button class="back" data-action="showPage" data-page="home">← Назад</button></div>
  <div class="task"><div class="task-icon">🎮</div><div class="task-info"><b>Открой любую игру</b><small>Зайди в раздел игр и начни раунд</small></div><div class="reward">+5 G</div></div>
  <div class="task"><div class="task-icon">⛏️</div><div class="task-info"><b>Собери 5 кристаллов</b><small>Сыграй в «Блок Майнер»</small></div><div class="reward">+10 G</div></div>
  <div class="task"><div class="task-icon">🎁</div><div class="task-info"><b>Забери ежедневный бонус</b><small>Получай награду в разделе «Халява»</small></div><div class="reward">+5 G</div></div>
@@ -95,18 +95,40 @@ function setRound(n){round=n;document.getElementById('roundScore').textContent=r
 function startGame(){stopGame();setRound(0);gameActive=true;document.getElementById('startBtn').disabled=true;document.getElementById('startBtn').textContent='ИДЁТ ИГРА';if(game==='tap')startTap();if(game==='memory')startMemory();if(game==='miner')startMiner();if(game==='runner')startRunner()}
 function finishGame(msg){stopGame();document.getElementById('gameStatus').textContent=msg;document.getElementById('startBtn').disabled=false;document.getElementById('startBtn').textContent='ЕЩЁ РАЗ'}
 function claimScore(){if(round<=0){toast('Сначала набери очки в игре');return}addBalance(round);toast('Начислено '+round+' G');setRound(0);document.getElementById('gameStatus').textContent='Награда добавлена на баланс';}
-function startTap(){let wait=1200+Math.random()*2200;document.getElementById('gameStatus').textContent='Жди зелёный сигнал…';document.getElementById('playfield').innerHTML='<div class="big-emoji">🔴</div>';gameTimer=setTimeout(()=>{if(!gameActive)return;document.getElementById('playfield').innerHTML='<button class="tap-target" onclick="tapHit()">⚡</button>';document.getElementById('gameStatus').textContent='ЖМИ СЕЙЧАС!';gameTimer=setTimeout(()=>{if(gameActive)finishGame('Время вышло! Попробуй ещё раз.');},1600)},wait)}
+function startTap(){let wait=1200+Math.random()*2200;document.getElementById('gameStatus').textContent='Жди зелёный сигнал…';document.getElementById('playfield').innerHTML='<div class="big-emoji">🔴</div>';gameTimer=setTimeout(()=>{if(!gameActive)return;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="tapHit">⚡</button>';document.getElementById('gameStatus').textContent='ЖМИ СЕЙЧАС!';gameTimer=setTimeout(()=>{if(gameActive)finishGame('Время вышло! Попробуй ещё раз.');},1600)},wait)}
 function tapHit(){if(!gameActive||game!=='tap')return;setRound(10);finishGame('Отличная реакция! +10 очков раунда')}
-function startMiner(){minerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" onclick="mineHit()">⛏️</button>';document.getElementById('gameStatus').textContent='Нажимай на кирку и собирай кристаллы';gameTimer=setTimeout(()=>finishGame('Раунд завершён!'),20000)}
-function mineHit(){if(!gameActive||game!=='miner')return;minerCount++;setRound(minerCount*2);document.getElementById('playfield').innerHTML='<button class="tap-target" onclick="mineHit()">'+(minerCount%3===0?'💎':'⛏️')+'</button>';document.getElementById('gameStatus').textContent='Собрано кристаллов: '+minerCount;if(minerCount>=5)document.getElementById('gameStatus').textContent='Отлично! Уже 5 кристаллов — продолжай!'}
-function startRunner(){runnerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" onclick="runnerJump()">🐾</button>';document.getElementById('gameStatus').textContent='Нажимай, чтобы перепрыгивать препятствия';gameTimer=setInterval(()=>{if(!gameActive)return;runnerCount++;setRound(runnerCount*2);document.getElementById('gameStatus').textContent='Пройдено препятствий: '+runnerCount;if(runnerCount>=10)finishGame('Победа! Отличная дистанция.');},1300)}
+function startMiner(){minerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="mineHit">⛏️</button>';document.getElementById('gameStatus').textContent='Нажимай на кирку и собирай кристаллы';gameTimer=setTimeout(()=>finishGame('Раунд завершён!'),20000)}
+function mineHit(){if(!gameActive||game!=='miner')return;minerCount++;setRound(minerCount*2);document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="mineHit">'+(minerCount%3===0?'💎':'⛏️')+'</button>';document.getElementById('gameStatus').textContent='Собрано кристаллов: '+minerCount;if(minerCount>=5)document.getElementById('gameStatus').textContent='Отлично! Уже 5 кристаллов — продолжай!'}
+function startRunner(){runnerCount=0;document.getElementById('playfield').innerHTML='<button class="tap-target" data-action="runnerJump">🐾</button>';document.getElementById('gameStatus').textContent='Нажимай, чтобы перепрыгивать препятствия';gameTimer=setInterval(()=>{if(!gameActive)return;runnerCount++;setRound(runnerCount*2);document.getElementById('gameStatus').textContent='Пройдено препятствий: '+runnerCount;if(runnerCount>=10)finishGame('Победа! Отличная дистанция.');},1300)}
 function runnerJump(){if(!gameActive||game!=='runner')return;document.getElementById('gameEmoji')?.animate([{transform:'translateY(0)'},{transform:'translateY(-45px)'},{transform:'translateY(0)'}],{duration:420});}
-function startMemory(){let icons=['🍒','🍋','🍇','🍉','⭐','💎','🍀','🔥'];let arr=[...icons,...icons].sort(()=>Math.random()-.5);memFirst=null;memLock=false;memPairs=0;document.getElementById('playfield').innerHTML='<div class="memory-grid">'+arr.map((v,i)=>'<button class="memory-cell" data-v="'+v+'" onclick="flipMemory(this)">❔</button>').join('')+'</div>';document.getElementById('gameStatus').textContent='Открой все одинаковые пары';}
+function startMemory(){let icons=['🍒','🍋','🍇','🍉','⭐','💎','🍀','🔥'];let arr=[...icons,...icons].sort(()=>Math.random()-.5);memFirst=null;memLock=false;memPairs=0;document.getElementById('playfield').innerHTML='<div class="memory-grid">'+arr.map((v,i)=>'<button class="memory-cell" data-v="'+v+'" data-action="flipMemory">❔</button>').join('')+'</div>';document.getElementById('gameStatus').textContent='Открой все одинаковые пары';}
 function flipMemory(el){if(!gameActive||memLock||el.classList.contains('open')||el.dataset.done)return;el.textContent=el.dataset.v;el.classList.add('open');if(!memFirst){memFirst=el;return}if(memFirst.dataset.v===el.dataset.v){memFirst.dataset.done='1';el.dataset.done='1';memFirst=null;memPairs++;setRound(memPairs*5);if(memPairs===8)finishGame('Все пары найдены! Молодец!')}else{memLock=true;let prev=memFirst;memFirst=null;setTimeout(()=>{prev.textContent='❔';el.textContent='❔';prev.classList.remove('open');el.classList.remove('open');memLock=false},650)}}
 function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function updateBonus(){let done=localStorage.getItem('seint_bonus_day')===today();document.getElementById('bonusBtn').disabled=done;document.getElementById('bonusBtn').textContent=done?'УЖЕ ПОЛУЧЕНО':'ЗАБРАТЬ БОНУС';document.getElementById('bonusState').textContent=done?'Сегодня ты уже забрал награду':'Сегодняшний бонус ждёт тебя'}
 function claimDaily(){if(localStorage.getItem('seint_bonus_day')===today()){toast('Бонус уже получен');return}localStorage.setItem('seint_bonus_day',today());addBalance(10);updateBonus();toast('Ты получил +10 G!')}
 updateBonus();
+
+/* Central click handling: works in ordinary browsers and Telegram WebView */
+document.addEventListener('click', function(event){
+  const button = event.target.closest('[data-action]');
+  if(!button) return;
+  const action = button.dataset.action;
+  try {
+    if(action === 'showPage') showPage(button.dataset.page);
+    else if(action === 'openGame') openGame(button.dataset.game);
+    else if(action === 'closeGame') closeGame();
+    else if(action === 'startGame') startGame();
+    else if(action === 'claimScore') claimScore();
+    else if(action === 'claimDaily') claimDaily();
+    else if(action === 'tapHit') tapHit();
+    else if(action === 'mineHit') mineHit();
+    else if(action === 'runnerJump') runnerJump();
+    else if(action === 'flipMemory') flipMemory(button);
+  } catch(error) {
+    console.error('SEINT action error:', error);
+    toast('Не удалось выполнить действие. Обнови страницу.');
+  }
+});
 </script>
 </body>
 </html>
