@@ -1,34 +1,126 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>SEINT DEP BOT</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>SEINT DEP BOT</title>
 <style>
-:root{--bg:#080c17;--panel:#141b2a;--panel2:#1b2435;--line:#30394c;--gold:#ffd447;--green:#22d477;--muted:#9ba5b8;--red:#ff4d70}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#26304b,#090e1b 55%,#070a12);color:#f7f8fc;font:15px system-ui,Arial;min-height:100vh}button{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:linear-gradient(145deg,#202a3d,#121927);color:white;font-weight:800;font-size:14px;cursor:pointer}button:disabled{opacity:.4}button:active{transform:scale(.985)}.top{position:sticky;top:0;z-index:3;background:#080e1bee;backdrop-filter:blur(12px);padding:13px 16px;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;align-items:center}.brand{color:var(--gold);font-weight:950;letter-spacing:1.5px}.goldpill{border:1px solid #76622c;background:#292516;color:var(--gold);border-radius:13px;padding:9px 14px;font-weight:950;font-size:18px}main{max-width:720px;margin:auto;padding:14px 14px 35px}.panel{background:linear-gradient(145deg,#1a2436,#101725);border:1px solid #30394c;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 28px #0005}.balance{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:900}.amount{font-size:30px;color:var(--gold);font-weight:950}.muted{color:var(--muted);font-size:13px;line-height:1.45}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.nav button.active{border-color:#9b812f;color:var(--gold);background:#332d1d}.hidden{display:none!important}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.game{text-align:left;min-height:108px;padding:14px}.game .emoji{font-size:27px;display:block;margin-bottom:7px}.game small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.title{font-size:19px;font-weight:950}.primary{background:linear-gradient(100deg,#ffe15b,#ffb72b);color:#191407;border:0;font-size:17px;box-shadow:0 7px 22px #ffbf3540}.green{background:linear-gradient(100deg,#36e58c,#08b96a);color:#04160d;border:0;font-size:18px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.back{padding:9px 12px}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.arena{position:relative;overflow:hidden;min-height:240px;margin:14px 0;border:1px solid #2b354b;border-radius:18px;background:radial-gradient(circle at 50% 45%,#1c2943,#080d19 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}.arena:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:38px 38px;opacity:.28}.arena>*{position:relative}.bigemoji{font-size:68px;filter:drop-shadow(0 0 18px #ffd44755)}.huge{font-size:76px;line-height:1;font-weight:1000;color:#e9eaf0;text-shadow:0 0 25px #fff2}.stat{background:#090e18;border:1px solid #30394c;border-radius:14px;padding:13px;text-align:center;font-weight:900;margin:10px 0}.message{text-align:center;color:#ffe6a0;min-height:24px;margin:10px 0;font-weight:800}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.tiles button{height:64px;font-size:24px;background:#1b2940}.tiles .safe{background:#10503b;border-color:#22d477}.tiles .bad{background:#58233a;border-color:#ff4d70}.coinchoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.coinchoices button{height:145px;font-size:18px;border-radius:20px}.coinchoices button.selected{border:2px solid var(--gold);background:linear-gradient(145deg,#3a321f,#20202a);box-shadow:0 0 22px #ffd44735}.coinchoices span{display:block;font-size:35px;margin-bottom:8px}.track{display:flex;gap:7px;overflow:auto;padding:8px 0}.mult{flex:0 0 auto;border-radius:12px;padding:10px 12px;background:#0e4937;color:#43efa2;border:1px solid #157c58;font-weight:900}.mult.red{background:#451c30;color:#ff6d8a;border-color:#87334f}.road{height:300px;width:100%;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#56565c 0 32%,#44444a 32% 34%,#666 34% 66%,#444 66% 68%,#56565c 68%);border-radius:15px;margin:10px 0}.road:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 35px,#f6edcf 36px 57px,transparent 58px 95px);opacity:.8;width:4px;left:50%;background-size:4px 95px}.car{position:absolute;font-size:42px;filter:drop-shadow(0 4px 3px #0008)}.chicken{position:absolute;left:7%;bottom:10px;font-size:52px;transition:bottom .25s}.footer{text-align:center;color:#667187;font-size:11px;padding:22px 0}.history{color:#bac3d2;font-size:13px}
-@media(max-width:390px){.games{gap:8px}.game{padding:11px}.amount{font-size:26px}}
-</style></head><body>
-<div class="top"><div class="brand">✦ SEINT DEP BOT</div><div class="goldpill"><span id="topBalance">0</span> G</div></div>
-<main>
-<div class="panel balance"><div><div class="label">ТВОЙ БАЛАНС</div><div class="amount"><span id="balance">0</span> G</div><div class="muted">Бесплатные игровые очки</div></div><button class="primary" onclick="daily()">🎁 Бонус</button></div>
-<nav class="nav"><button class="active" onclick="tab('games',this)">🎮 Игры</button><button onclick="tab('bonus',this)">🎁 Бонусы</button><button onclick="tab('profile',this)">👤 Профиль</button></nav>
-<section id="games"><div class="panel"><div class="title">Выбери игру</div><div class="muted">Бесплатные мини-игры. Никаких ставок или покупок: накопленный баланс не теряется.</div><div class="games">
-<button class="game" onclick="chicken()"><span class="emoji">🐔</span><b>Chicken Road</b><small>Дорога и препятствия</small></button>
-<button class="game" onclick="rocket()"><span class="emoji">🚀</span><b>Rocket</b><small>Обратный отсчёт и полёт</small></button>
-<button class="game" onclick="mines()"><span class="emoji">💎</span><b>Mines</b><small>Найди кристаллы</small></button>
-<button class="game" onclick="blocks()"><span class="emoji">⛏️</span><b>Block Miner</b><small>Добывай блоки</small></button>
-<button class="game" onclick="coin()"><span class="emoji">🪙</span><b>Монетка</b><small>Орёл или решка</small></button>
-</div></div>
-<div id="play" class="panel hidden"><div class="gamehead"><div><div class="label">ИГРОВОЙ РЕЖИМ</div><div class="title" id="gameTitle">Игра</div></div><button class="back" onclick="closeGame()">← Назад</button></div><div id="arena" class="arena"></div><div id="controls"></div><div id="message" class="message"></div></div></section>
-<section id="bonus" class="hidden"><div class="panel"><div class="title">Ежедневный бонус</div><p class="muted">Забирай бесплатные очки каждый день.</p><div class="amount" id="bonusValue">10 G</div><button class="primary" onclick="daily()">Забрать бонус</button></div></section>
-<section id="profile" class="hidden"><div class="panel"><div class="title">Профиль</div><p>Баланс: <b class="amount" id="profileBalance">0 G</b></p><p class="muted">GAME GOLD нельзя купить, продать, передать или вывести.</p><h3>История</h3><ul class="history" id="history"></ul></div></section>
-<div class="footer">SEINT DEP BOT • бесплатная игровая версия</div></main>
+:root{--bg:#080d1b;--panel:#111a2d;--panel2:#17233a;--gold:#f5c65b;--gold2:#ffe39a;--muted:#91a0ba;--line:#293653;--red:#ff5364;--green:#4de0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17233c 0,#080d1b 58%);color:#f5f7ff;font-family:Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.logo{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:20px}.tag{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+.balance{background:linear-gradient(135deg,#26334d,#131d31);border:1px solid #806a3d;border-radius:14px;padding:10px 14px;text-align:right;min-width:118px}.balance small{display:block;color:var(--muted);font-size:10px}.balance strong{color:var(--gold2);font-size:21px}
+.hero{background:linear-gradient(120deg,#18243c,#10192b);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:25px solid #f5c65b12;border-radius:50%;right:-60px;top:-70px}
+h1{font-size:23px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.daily{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer;color:#17130a;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 5px 18px #f5c65b20}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263550;color:#e8edf8;box-shadow:none;border:1px solid #3a4b6b}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.tab{background:#131e32;color:#aebbd0;border:1px solid var(--line);padding:11px 5px;font-size:12px}.tab.active{color:var(--gold2);border-color:#b8944d;background:#25263a}
+.game{display:none;background:linear-gradient(145deg,#141f34,#0f1728);border:1px solid var(--line);border-radius:20px;padding:18px;min-height:330px}.game.active{display:block}.game h2{margin:0 0 7px;font-size:21px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 16px}
+.screen{background:#080f1d;border:1px solid #2a3b5b;border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px;margin-bottom:14px}
+.big{font-size:42px;font-weight:900;color:var(--gold2)}.status{color:var(--muted);font-size:13px;margin-top:8px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}.tile{aspect-ratio:1;background:#24334e;color:#e8edf8;border:1px solid #3a4d70;border-radius:10px;font-size:22px;padding:0}.tile.open{background:#1c624f;border-color:#45d4a0}.tile.boom{background:#713342;border-color:#ff6476}
+.coins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.coin{padding:20px 8px;min-height:120px;background:linear-gradient(145deg,#253653,#121d31);border:1px solid #806a3d;color:var(--gold2);font-size:18px}.coin span{display:block;font-size:38px;margin-bottom:8px}
+.minefield{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.block{aspect-ratio:1;background:#273753;border:1px solid #435878;border-radius:10px;font-size:25px;padding:0;color:white}
+.road{display:flex;align-items:center;justify-content:space-around;gap:5px;background:repeating-linear-gradient(90deg,#1b2940 0 48px,#293b59 48px 54px);border-radius:14px;padding:16px 8px;margin:12px 0;min-height:110px;font-size:30px}
+.note{font-size:11px;color:#8190aa;margin-top:18px;line-height:1.5;text-align:center}.toast{min-height:22px;color:var(--gold2);font-size:13px;margin:8px 0}
+@media(min-width:600px){.tabs{grid-template-columns:repeat(5,1fr)}.wrap{padding-top:26px}.hero{padding:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="logo">SEINT DEP BOT</div><div class="tag">ARCADE • FREE PLAY</div></div>
+    <div class="balance"><small>ТВОИ GAME GOLD</small><strong id="balance">0 G</strong></div>
+  </header>
+
+  <section class="hero">
+    <h1>Играй и собирай GOLD</h1>
+    <div class="sub">Пять мини-игр, ежедневные награды и личный рекорд. GOLD — только игровые очки, без покупок и обмена на деньги.</div>
+    <div class="daily"><div><b>Ежедневный бонус</b><div class="sub" id="dailyText">Забери награду за вход</div></div><button id="dailyBtn" onclick="dailyBonus()">Забрать +10 G</button></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showGame('rocket',this)">🚀 Rocket</button>
+    <button class="tab" onclick="showGame('mines',this)">💣 Mines</button>
+    <button class="tab" onclick="showGame('coin',this)">🪙 Coin</button>
+    <button class="tab" onclick="showGame('miner',this)">⛏ Miner</button>
+    <button class="tab" onclick="showGame('chicken',this)">🐔 Chicken</button>
+  </nav>
+
+  <section class="game active" id="rocket">
+    <h2>🚀 Rocket</h2><p class="hint">Дождись обратного отсчёта, затем ракета начнёт полёт. Нажми «Забрать очки», чтобы сохранить заработанный раундом результат.</p>
+    <div class="screen"><div id="rocketEmoji" style="font-size:42px">🚀</div><div class="big" id="rocketValue">10</div><div class="status" id="rocketStatus">Старт через 10 секунд</div></div>
+    <div class="actions"><button id="rocketStart" onclick="rocketStart()">Начать раунд</button><button class="secondary" id="rocketClaim" onclick="rocketClaim()" disabled>Забрать очки</button></div><div class="toast" id="rocketMsg"></div>
+  </section>
+
+  <section class="game" id="mines">
+    <h2>💣 Mines</h2><p class="hint">Открывай клетки и собирай очки раунда. Если попадётся ловушка, незабранный результат раунда сгорит, но твой баланс не уменьшится.</p>
+    <div class="screen"><div class="big" id="mineScore">0 G</div><div class="status" id="mineStatus">Нажми «Новый раунд»</div></div>
+    <div class="grid" id="mineGrid"></div><div class="actions"><button onclick="mineStart()">Новый раунд</button><button class="secondary" onclick="mineClaim()" id="mineClaim" disabled>Забрать очки</button></div><div class="toast" id="mineMsg"></div>
+  </section>
+
+  <section class="game" id="coin">
+    <h2>🪙 Coin Flip</h2><p class="hint">Выбери сторону монеты. За правильный прогноз начисляются игровые очки; за неправильный баланс не уменьшается.</p>
+    <div class="screen"><div class="big" id="coinFace">🪙</div><div class="status" id="coinStatus">Выбери сторону</div></div>
+    <div class="coins"><button class="coin" onclick="coinFlip('Орёл')"><span>🦅</span>ОРЁЛ</button><button class="coin" onclick="coinFlip('Решка')"><span>⭐</span>РЕШКА</button></div><div class="toast" id="coinMsg"></div>
+  </section>
+
+  <section class="game" id="miner">
+    <h2>⛏ Block Miner</h2><p class="hint">Нажимай на блоки, чтобы добывать игровые очки. Каждый блок можно открыть один раз за раунд.</p>
+    <div class="screen"><div class="big" id="minerScore">0 G</div><div class="status" id="minerStatus">Нажми «Новая шахта»</div></div>
+    <div class="minefield" id="minerGrid"></div><div class="actions"><button onclick="minerStart()">Новая шахта</button><button class="secondary" onclick="minerClaim()" id="minerClaim" disabled>Забрать очки</button></div><div class="toast" id="minerMsg"></div>
+  </section>
+
+  <section class="game" id="chicken">
+    <h2>🐔 Chicken Road</h2><p class="hint">Проводи курицу по дорожке. Каждый безопасный шаг добавляет очки раунда. Если встретилась машина, незабранный результат раунда теряется, баланс остаётся прежним.</p>
+    <div class="screen"><div class="big" id="chickenScore">0 G</div><div class="status" id="chickenStatus">Готова перейти дорогу?</div></div>
+    <div class="road"><span>🐔</span><span>🚗</span><span>🚙</span><span>🚕</span></div>
+    <div class="actions"><button onclick="chickenStep()">Сделать шаг</button><button class="secondary" onclick="chickenClaim()" id="chickenClaim" disabled>Забрать очки</button><button class="secondary" onclick="chickenReset()">Сначала</button></div><div class="toast" id="chickenMsg"></div>
+  </section>
+
+  <div class="note">GAME GOLD — виртуальные очки для развлечения. Их нельзя купить, продать, передать или обменять на реальные деньги.</div>
+</div>
 <script>
-const KEY='seint_dep_visual_v1';let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!data||typeof data.balance!=='number'){try{data=JSON.parse(localStorage.getItem('seint_dep_game_gold_v2')||'null')}catch(e){}}if(!data||typeof data.balance!=='number')data={balance:0,day:0,last:'',history:[]};
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function render(){['balance','topBalance'].forEach(x=>document.getElementById(x).textContent=data.balance);document.getElementById('profileBalance').textContent=data.balance+' G';document.getElementById('history').innerHTML=data.history.slice(-10).reverse().map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>Пока пусто</li>';document.getElementById('bonusValue').textContent=[10,20,30,40,50,70,100][Math.min(data.day,6)]+' G'}function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-function tab(id,b){['games','bonus','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));closeGame();render()}function closeGame(){document.getElementById('play').classList.add('hidden')}function reward(n,name){data.balance+=n;data.history.push(name+' +'+n+' G');save()}function daily(){let t=new Date().toDateString();if(data.last===t){alert('Бонус уже получен сегодня');return}let n=[10,20,30,40,50,70,100][Math.min(data.day,6)];data.day=Math.min(6,data.day+1);data.last=t;reward(n,'Ежедневный бонус');alert('Получено '+n+' G')}
-function setup(name,arena,controls){document.getElementById('play').classList.remove('hidden');document.getElementById('gameTitle').textContent=name;document.getElementById('arena').innerHTML=arena;document.getElementById('controls').innerHTML=controls;document.getElementById('message').textContent='';document.getElementById('play').scrollIntoView({behavior:'smooth',block:'start'})}function say(s){document.getElementById('message').textContent=s}
-function rocket(){setup('🚀 Rocket','<div class="huge" id="count">10</div><div class="bigemoji" id="rocketIcon">🚀</div><p id="flightText">Ракета готовится к запуску</p><div class="track" id="multipliers"></div>','<div class="stat" id="rocketReward">Награда раунда: 0 G</div><button class="primary" style="width:100%" id="rocketStart">НАЧАТЬ ОТСЧЁТ</button><button class="green" style="width:100%;margin-top:9px" id="rocketTake" disabled>ЗАБРАТЬ ОЧКИ</button>');let count=10,tick=0,phase='ready',timer=null,round=0;let c=document.getElementById('count'),icon=document.getElementById('rocketIcon'),txt=document.getElementById('flightText'),start=document.getElementById('rocketStart'),take=document.getElementById('rocketTake'),rewardBox=document.getElementById('rocketReward'),strip=document.getElementById('multipliers');start.onclick=()=>{if(phase==='count'||phase==='flight')return;phase='count';count=10;c.textContent=count;txt.textContent='Приготовься к запуску!';start.disabled=true;function countdown(){if(phase!=='count')return;c.textContent=count;if(count===0){phase='flight';txt.textContent='РАКЕТА ВЗЛЕТЕЛА!';icon.textContent='🚀';icon.style.transform='translateY(-12px) scale(1.2)';take.disabled=false;flight();return}count--;timer=setTimeout(countdown,1000)}countdown()};function flight(){if(phase!=='flight')return;tick++;let m=(1+tick*.17).toFixed(2);c.textContent='x'+m;txt.textContent='Ракета летит выше!';icon.style.transform='translateY(-'+Math.min(100,tick*7)+'px) scale(1.2)';let item=document.createElement('span');item.className='mult'+(tick%4===0?' red':'');item.textContent=m+'x';strip.prepend(item);round=tick*5;rewardBox.textContent='Награда раунда: '+round+' G';if(tick>=12){phase='ended';txt.textContent='Полёт завершён';say('Раунд завершён. Накопленные GOLD не затронуты.');take.disabled=true;start.disabled=false;start.textContent='НОВЫЙ ПОЛЁТ';return}timer=setTimeout(flight,850)}take.onclick=()=>{if(phase!=='flight'||!round)return;phase='ended';clearTimeout(timer);reward(round,'Rocket');say('Ты забрал '+round+' G!');take.disabled=true;start.disabled=false;start.textContent='НОВЫЙ ПОЛЁТ'}}
-function mines(){let traps=[],opened=[],points=0,ended=false;while(traps.length<3){let n=Math.floor(Math.random()*9);if(!traps.includes(n))traps.push(n)}setup('💎 Mines','<div class="bigemoji">💎</div><p>Найди безопасные кристаллы</p>','<div class="tiles">'+Array.from({length:9},(_,i)=>'<button id="mine'+i+'">?</button>').join('')+'</div><div class="stat" id="minePoints">Награда раунда: 0 G</div><div class="row"><button class="primary" id="mineCollect" disabled>ЗАБРАТЬ</button><button id="mineNew">НОВАЯ ИГРА</button></div>');for(let i=0;i<9;i++)document.getElementById('mine'+i).onclick=()=>{if(ended||opened.includes(i))return;opened.push(i);let b=document.getElementById('mine'+i);if(traps.includes(i)){b.textContent='✦';b.classList.add('bad');ended=true;say('Раунд закончен. Баланс сохранён.');document.querySelectorAll('.tiles button').forEach(x=>x.disabled=true)}else{b.textContent='💎';b.classList.add('safe');points+=5;document.getElementById('minePoints').textContent='Награда раунда: '+points+' G';document.getElementById('mineCollect').disabled=false}};document.getElementById('mineCollect').onclick=()=>{if(!points||ended)return;reward(points,'Mines');ended=true;say('Очки добавлены на баланс!');document.querySelectorAll('.tiles button').forEach(x=>x.disabled=true);document.getElementById('mineCollect').disabled=true};document.getElementById('mineNew').onclick=mines}
-function coin(){setup('🪙 Монетка','<div class="bigemoji" id="coinFace">🪙</div><div class="title">Выбери сторону</div><p>За верный ответ +10 G</p>','<div class="coinchoices"><button id="heads"><span>🦅</span>ОРЁЛ</button><button id="tails"><span>◉</span>РЕШКА</button></div><div class="stat">Награда за правильный ответ: 10 G</div>');[0,1].forEach(i=>document.getElementById(i?'tails':'heads').onclick=()=>{let win=Math.floor(Math.random()*2)===i;document.getElementById(i?'tails':'heads').classList.add('selected');if(win){reward(10,'Монетка');say('Верно! +10 G')}else say('Не угадал. Баланс не изменился.');document.querySelectorAll('.coinchoices button').forEach(x=>x.disabled=true)})}
-function blocks(){setup('⛏️ Block Miner','<div class="bigemoji">⛏️</div><div class="title">Пиксельная шахта</div><p>Выбери блок для добычи</p>','<div class="tiles"><button>🪨</button><button>🟫</button><button>💎</button><button>🟩</button><button>🟪</button><button>🟦</button></div><div class="stat" id="blockStat">Добыто: 0 G</div>');let total=0;document.querySelectorAll('#controls .tiles button').forEach(b=>b.onclick=()=>{let n=[2,3,5,7,10,15][Math.floor(Math.random()*6)];total+=n;b.textContent='✨';b.disabled=true;document.getElementById('blockStat').textContent='Награда раунда: '+total+' G';let left=[...document.querySelectorAll('#controls .tiles button')].filter(x=>!x.disabled);if(!left.length){reward(total,'Block Miner');say('Очки добавлены на баланс!')}});let btn=document.createElement('button');btn.className='primary';btn.textContent='Забрать добычу';btn.style.width='100%';btn.onclick=()=>{if(total){reward(total,'Block Miner');total=0;say('Награда получена!');document.querySelectorAll('#controls .tiles button').forEach(x=>x.disabled=true);btn.disabled=true}};document.getElementById('controls').append(btn)}
-function chicken(){let step=0,done=false;setup('🐔 Chicken Road','<div class="title">Перейди дорогу!</div><div class="road" id="road"><span class="car" style="left:16%;top:18%">🚗</span><span class="car" style="left:58%;top:40%">🚕</span><span class="car" style="left:34%;top:65%">🚙</span><span class="chicken" id="bird">🐔</span></div>','<div class="stat" id="chStat">Шаги: 0 / 4 • награда: 0 G</div><button class="green" style="width:100%" id="chStep">НАЧАТЬ ПЕРЕХОД</button><button class="primary" style="width:100%;margin-top:8px" id="chTake" disabled>ЗАБРАТЬ ОЧКИ</button>');document.getElementById('chStep').onclick=()=>{if(done)return;step++;document.getElementById('bird').style.bottom=(10+step*58)+'px';document.getElementById('chStat').textContent='Шаги: '+step+' / 4 • награда: '+step*5+' G';if(step===4){done=true;document.getElementById('chStep').disabled=true;say('Дорога пройдена! Забери награду.')}document.getElementById('chTake').disabled=false};document.getElementById('chTake').onclick=()=>{if(!step)return;reward(step*5,'Chicken Road');done=true;say('Получено '+step*5+' G');document.getElementById('chTake').disabled=true;document.getElementById('chStep').disabled=true}}
-render();
-</script></body></html>
+const $=id=>document.getElementById(id);
+let balance=Number(localStorage.getItem('seint_free_gold')||0);
+function save(){localStorage.setItem('seint_free_gold',String(balance));$('balance').textContent=balance+' G'}
+save();
+function add(n){balance+=n;save()}
+function showGame(id,btn){document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+const today=()=>new Date().toISOString().slice(0,10);
+function dailyBonus(){if(localStorage.getItem('seint_daily')===today())return;$('dailyBtn').disabled=true;add(10);localStorage.setItem('seint_daily',today());$('dailyText').textContent='Сегодняшняя награда получена';$('dailyBtn').textContent='Получено'}
+if(localStorage.getItem('seint_daily')===today()){$('dailyBtn').disabled=true;$('dailyBtn').textContent='Получено';$('dailyText').textContent='Сегодняшняя награда получена'}
+
+// Rocket: countdown, then flight; only the current unbanked round reward can be lost.
+let rt=null,rocketRunning=false,rocketRound=0,rocketMultiplier=1;
+function rocketStart(){if(rocketRunning)return;clearInterval(rt);rocketRunning=true;rocketRound=0;rocketMultiplier=1;$('rocketStart').disabled=true;$('rocketClaim').disabled=true;$('rocketMsg').textContent='';let count=10;$('rocketValue').textContent=count;$('rocketStatus').textContent='Старт через 10 секунд';$('rocketEmoji').textContent='🚀';
+rt=setInterval(()=>{count--;$('rocketValue').textContent=count;if(count>0){$('rocketStatus').textContent='Подготовка к запуску…'}else{clearInterval(rt);$('rocketStatus').textContent='Ракета взлетела!';$('rocketEmoji').textContent='🚀';rocketFlight()}},1000)}
+function rocketFlight(){let steps=0;rt=setInterval(()=>{steps++;rocketMultiplier=1+steps*.25;rocketRound=Math.floor(steps*3);$('rocketValue').textContent=rocketMultiplier.toFixed(2)+'×';$('rocketStatus').textContent='В полёте • +' +rocketRound+' G';$('rocketClaim').disabled=false;if(steps>=20){clearInterval(rt);rocketRunning=false;$('rocketStart').disabled=false;$('rocketStatus').textContent='Полёт завершён. Забери очки или начни новый раунд.'}},700)}
+function rocketClaim(){if(rocketRound<=0)return;add(rocketRound);$('rocketMsg').textContent='+'+rocketRound+' G добавлено на баланс';rocketRound=0;clearInterval(rt);rocketRunning=false;$('rocketStart').disabled=false;$('rocketClaim').disabled=true;$('rocketStatus').textContent='Очки сохранены!'}
+
+// Mines
+let mineTrap=-1,mineOpen=[],minePoints=0,mineLive=false;
+function mineStart(){mineTrap=Math.floor(Math.random()*25);mineOpen=[];minePoints=0;mineLive=true;$('mineScore').textContent='0 G';$('mineStatus').textContent='Выбирай клетки';$('mineClaim').disabled=true;$('mineMsg').textContent='';renderMines()}
+function renderMines(){let g=$('mineGrid');g.innerHTML='';for(let i=0;i<25;i++){let b=document.createElement('button');b.className='tile';b.textContent=mineOpen.includes(i)?(i===mineTrap?'💣':'💎'):'?';if(mineOpen.includes(i))b.classList.add(i===mineTrap?'boom':'open');b.disabled=!mineLive||mineOpen.includes(i);b.onclick=()=>minePick(i);g.appendChild(b)}}
+function minePick(i){if(!mineLive)return;mineOpen.push(i);if(i===mineTrap){mineLive=false;minePoints=0;$('mineStatus').textContent='Ловушка! Начни новый раунд';$('mineMsg').textContent='Баланс не изменился';}else{minePoints+=5;$('mineScore').textContent=minePoints+' G';$('mineStatus').textContent='Отлично! Можно продолжать или забрать очки';$('mineClaim').disabled=false;if(mineOpen.length===24)mineLive=false;}renderMines()}
+function mineClaim(){if(minePoints<=0)return;add(minePoints);$('mineMsg').textContent='+'+minePoints+' G сохранено';minePoints=0;mineLive=false;$('mineClaim').disabled=true;$('mineStatus').textContent='Раунд завершён';renderMines()}
+
+// Coin
+function coinFlip(choice){let result=Math.random()<.5?'Орёл':'Решка';$('coinFace').textContent=result==='Орёл'?'🦅':'⭐';if(choice===result){add(10);$('coinStatus').textContent='Верно! +10 G';$('coinMsg').textContent='Очки начислены'}else{$('coinStatus').textContent='Выпало: '+result;$('coinMsg').textContent='В этот раз без награды. Баланс не изменился.'}}
+
+// Miner
+let minerPoints=0,minerOpened=[];
+function minerStart(){minerPoints=0;minerOpened=[];$('minerScore').textContent='0 G';$('minerStatus').textContent='Выбирай блоки';$('minerClaim').disabled=true;$('minerMsg').textContent='';renderMiner()}
+function renderMiner(){let g=$('minerGrid');g.innerHTML='';for(let i=0;i<16;i++){let b=document.createElement('button');b.className='block';b.textContent=minerOpened.includes(i)?'💎':'🟫';b.disabled=minerOpened.includes(i);b.onclick=()=>{minerOpened.push(i);minerPoints+=5;$('minerScore').textContent=minerPoints+' G';$('minerClaim').disabled=false;$('minerStatus').textContent='Найдено: +5 G';renderMiner()};g.appendChild(b)}}
+function minerClaim(){if(!minerPoints)return;add(minerPoints);$('minerMsg').textContent='+'+minerPoints+' G сохранено';minerPoints=0;$('minerClaim').disabled=true;$('minerStatus').textContent='Награда сохранена';}
+
+// Chicken
+let chickenPoints=0,chickenSteps=0,chickenLive=true;
+function chickenReset(){chickenPoints=0;chickenSteps=0;chickenLive=true;$('chickenScore').textContent='0 G';$('chickenStatus').textContent='Готова перейти дорогу?';$('chickenClaim').disabled=true;$('chickenMsg').textContent=''}
+function chickenStep(){if(!chickenLive)return;if(Math.random()<.22){chickenLive=false;chickenPoints=0;$('chickenStatus').textContent='Машина проехала! Раунд окончен';$('chickenMsg').textContent='Незабранные очки раунда потеряны; баланс не изменился';$('chickenClaim').disabled=true;return}chickenSteps++;chickenPoints+=5;$('chickenScore').textContent=chickenPoints+' G';$('chickenStatus').textContent='Шаг '+chickenSteps+' безопасен!';$('chickenClaim').disabled=false;if(chickenSteps>=10){chickenLive=false;$('chickenStatus').textContent='Финиш! Забери очки.'}}
+function chickenClaim(){if(!chickenPoints)return;add(chickenPoints);$('chickenMsg').textContent='+'+chickenPoints+' G сохранено';chickenPoints=0;chickenLive=false;$('chickenClaim').disabled=true;$('chickenStatus').textContent='Раунд завершён'}
+mineStart();minerStart();
+</script>
+</body>
+</html>
